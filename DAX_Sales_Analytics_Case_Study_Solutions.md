@@ -1,0 +1,18 @@
+1=Total_Revenue = SUMX(Sales,Sales[Quantity]*RELATED(Products[Price]))
+2=MaxXO = MAXX(Sales,Sales[Quantity])
+3=AvgRevenueperTransaction = AVERAGEX(Sales,[Total_Revenue])
+4=Unique_ProductsSold = COUNTROWS(FILTER(VALUES(Products[ProductName]),COUNTROWS(Sales) >= 1))
+5=ElectronicsRevenue = CALCULATE([Total_Revenue],FILTER(Sales,RELATED(Products[Category]) = "Electronics"))
+6=Revnueallcategory = CALCULATE([Total_Revenue],ALL(Products[Category]))
+7=Furniture_Revenue = CALCULATE([Total_Revenue],KEEPFILTERS(Products[Category] = "Furniture"))
+8=RevenueYTD = TOTALYTD([Total_Revenue],Sales[OrderDate])
+9=Revenue_PY = CALCULATE([Total_Revenue],DATEADD(Sales[OrderDate],-1,YEAR))
+10=ExpectedRevenue = SUMX(Sales,Sales[Quantity]*RELATED(Products[Price]))
+11=RevenuePerformanceLabel = SWITCH(TRUE(),[Total_Revenue] > 1000,"High",[Total_Revenue] > 500,"Medium","Low")
+12=ProductRevenueRank = RANKX(ALL(Products[ProductName]),[Total_Revenue],,DESC,Dense)
+13=RevenueofGrandTotal = DIVIDE([Total_Revenue],CALCULATE([Total_Revenue],ALL(Sales)))
+14=UnsoldProductsCount = COUNTROWS(FILTER(VALUES(Products[ProductName]),COUNTROWS(Sales) = 0))
+15=YEARGROWTH  = VAR CURENTYEAR = [Total_Revenue]
+VAR PREVYEAR = CALCULATE([Total_Revenue],DATEADD(Sales[OrderDate],-1,YEAR))
+RETURN
+DIVIDE(CURENTYEAR*100,PREVYEAR)
